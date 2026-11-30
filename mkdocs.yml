@@ -1,0 +1,108 @@
+site_name: Guida ADL Script e ADL Screen
+site_description: Guida completa ad ADL Script e ADL Screen per la Creality K1C con CFS
+site_author: Alberto Dev Labs
+site_url: https://albertotrento.github.io/ADL-Guida/
+repo_url: https://github.com/AlbertoTrento/ADL-Guida
+repo_name: ADL-Guida
+edit_uri: ""
+copyright: Alberto Dev Labs · ADL Script e ADL Screen sono software GPL v3
+
+theme:
+  name: material
+  language: it
+  logo: img/logo-adl.svg
+  favicon: img/logo-adl.svg
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Tema chiaro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Tema scuro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/adl.css
+
+plugins:
+  - search:
+      lang: it
+  - print-site:
+      add_to_navigation: false
+      print_page_title: Guida ADL Script e ADL Screen
+      add_cover_page: false
+      add_table_of_contents: true
+      toc_title: Indice
+      toc_depth: 2
+      enumerate_headings: false
+      enumerate_figures: false
+      add_print_site_banner: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Inizio:
+      - index.md
+      - Prima di iniziare: prima-di-iniziare.md
+  - ADL Script:
+      - script/index.md
+      - Installazione: script/installazione.md
+      - I menu: script/menu.md
+      - Servizi di base: script/servizi-base.md
+      - Power Macros e piatto: script/power-macros.md
+      - Mesh e spurgo (KAMP): script/kamp.md
+      - Pannello CFS in Fluidd: script/pannello-cfs.md
+      - Filamenti personalizzati: script/filamenti.md
+      - Diagnostica CFS: script/diagnostica.md
+      - Cambio filamento e bobina esterna: script/filamento-manuale.md
+      - Camera e timelapse: script/camera.md
+      - Backup e Git Backup: script/backup.md
+      - Personalizzazione: script/personalizzazione.md
+      - Strumenti: script/strumenti.md
+      - Aggiornare e rimuovere: script/aggiornare.md
+  - ADL Screen:
+      - screen/index.md
+      - Installazione: screen/installazione.md
+      - Home e stampa: screen/stampa.md
+      - Movimento, filamento e ventole: screen/controlli.md
+      - File e storico: screen/file.md
+      - CFS: screen/cfs.md
+      - Calibrazioni e strumenti: screen/calibrazioni.md
+      - Impostazioni: screen/impostazioni.md
+      - Aggiornare e rimuovere: screen/aggiornare.md
+  - OrcaSlicer: orca.md
+  - Problemi comuni: problemi.md
+  - Crediti: crediti.md

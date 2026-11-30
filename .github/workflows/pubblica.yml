@@ -1,0 +1,55 @@
+name: Pubblica la guida
+
+# A ogni modifica della guida: costruisce il sito, crea il PDF e pubblica tutto su GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Programmi della guida
+        run: pip install -r requirements.txt
+
+      - name: Sito
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build -d site
+
+      - name: PDF (dalla pagina con tutta la guida)
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --blink-settings=preferredColorScheme=1 --virtual-time-budget=15000 \
+            --print-to-pdf="$PWD/site/ADL-Guida.pdf" "file://$PWD/site/print_page/index.html"
+          test -s site/ADL-Guida.pdf
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pagine.outputs.page_url }}
+    steps:
+      - id: pagine
+        uses: actions/deploy-pages@v4

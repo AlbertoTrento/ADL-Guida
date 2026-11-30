@@ -1,0 +1,51 @@
+/* Colori ADL: rosso del logo e del tema Fluidd */
+:root {
+  --md-primary-fg-color: #b33a3a;
+  --md-primary-fg-color--light: #d0524f;
+  --md-primary-fg-color--dark: #8e2b2b;
+  --md-accent-fg-color: #ff4a3d;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #12151b;
+  --md-primary-fg-color: #8e2b2b;
+  --md-typeset-a-color: #ff6b5e;
+}
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #b33a3a;
+}
+
+/* Numero di pagina in italiano nel PDF */
+@page {
+  @bottom-right { content: "Pagina " counter(page); font-size: 9pt; }
+}
+
+/* Foto dello schermo: affiancate su schermi larghi, una sotto l'altra sul telefono */
+.foto-schermo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.foto-schermo figure { margin: 0; }
+.foto-schermo img,
+.foto img {
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  width: 100%;
+  height: auto;
+}
+.foto-schermo figcaption,
+.foto figcaption {
+  font-size: .78rem;
+  opacity: .8;
+  margin-top: .35rem;
+  text-align: center;
+}
+.foto { margin: 1rem auto 1.5rem; max-width: 640px; }
+.foto.stretta { max-width: 480px; }
+
+/* Nel PDF ogni sezione principale comincia su una pagina nuova */
+@media print {
+  .foto-schermo { grid-template-columns: repeat(2, 1fr); }
+  .foto-schermo figure { break-inside: avoid; }
+}
