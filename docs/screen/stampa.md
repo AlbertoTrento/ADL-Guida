@@ -19,6 +19,8 @@
 
 Dalla Home vedi temperature di ugello, piatto e camera, con il grafico, e arrivi a tutte le altre pagine. Tocca una temperatura per cambiarla.
 
+Durante la stampa il tasto della **velocità** in Home sceglie al volo **Lenta** (50%), **Normale** (100%) o **Veloce** (125%).
+
 ## Avviare una stampa
 
 1. Prepara il G-code con lo slicer e mandalo alla stampante (da OrcaSlicer o caricandolo in Fluidd), oppure mettilo su una chiavetta USB.
