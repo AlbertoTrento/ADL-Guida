@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Copertina della guida per il sito: 1000x1400 (riquadro verticale della pagina guida).
+     L'elenco delle guide ne mostra solo la fascia centrale (y 366-1033): titolo e logo stanno li'.
+     Si fotografa con: msedge --headless --screenshot --window-size=1000,1400 copertina.html -->
+<html lang="it">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1000px; height: 1400px; overflow: hidden; background: #0d0f14; }
+  body { position: relative; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #fff; }
+  .sfondo {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 50%, rgba(179,58,58,.55), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 15% 5%, rgba(255,30,16,.25), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 85% 95%, rgba(255,30,16,.25), transparent 70%),
+      linear-gradient(180deg, #14171e 0%, #0b0c10 100%);
+  }
+  .griglia {
+    position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(255,60,50,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,60,50,.07) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .schermo {
+    position: absolute; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,.7), 0 0 0 2px rgba(255,255,255,.08);
+  }
+  .schermo img { display: block; width: 100%; }
+  .s1 { width: 520px; left: 40px; top: 40px; transform: rotate(-6deg); }
+  .s2 { width: 460px; right: 30px; top: 95px; transform: rotate(5deg); }
+  .s3 { width: 600px; left: 200px; bottom: 50px; transform: rotate(-3deg); }
+  .s4 { width: 400px; left: -40px; bottom: 140px; transform: rotate(7deg); opacity: .9; }
+  .fascia {
+    position: absolute; left: 0; right: 0; top: 366px; height: 667px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(13,15,20,0) 0%, rgba(13,15,20,.92) 14%, rgba(13,15,20,.92) 86%, rgba(13,15,20,0) 100%);
+    text-align: center;
+  }
+  .logo { width: 330px; filter: drop-shadow(0 8px 30px rgba(255,30,16,.45)); }
+  .etichetta { margin-top: 26px; font-size: 26px; letter-spacing: 12px; color: #ff4a3d; font-weight: 700; }
+  h1 { margin: 14px 0 0; font-size: 86px; line-height: 1.02; font-weight: 800; letter-spacing: -1px; }
+  h1 span { color: #ff4a3d; }
+  .sotto { margin-top: 22px; font-size: 32px; color: #cfd5de; }
+  .pillole { margin-top: 30px; display: flex; gap: 14px; }
+  .pillole div { padding: 10px 22px; border-radius: 30px; font-size: 22px; font-weight: 600;
+                 background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.18); color: #e8ecf2; }
+  .pillole div.rossa { background: rgba(255,74,61,.15); border-color: rgba(255,74,61,.6); color: #ff8a80; }
+</style>
+<div class="sfondo"></div>
+<div class="griglia"></div>
+<div class="schermo s1"><img src="../docs/img/screen/02-home-stampa.png"></div>
+<div class="schermo s2"><img src="../docs/img/screen/11-cfs.png"></div>
+<div class="schermo s4"><img src="../docs/img/script/menu-principale.png"></div>
+<div class="schermo s3"><img src="../docs/img/script/fluidd-pannello-cfs.png"></div>
+<div class="fascia">
+  <img class="logo" src="../docs/img/logo-adl.svg">
+  <div class="etichetta">GUIDA COMPLETA</div>
+  <h1>ADL Script<br><span>&amp;</span> ADL Screen</h1>
+  <div class="sotto">Creality K1C con CFS · passo per passo</div>
+  <div class="pillole"><div class="rossa">Gratis</div><div>Italiano · English</div><div>PDF</div></div>
+</div>
+</html>
