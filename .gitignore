@@ -1,3 +1,6 @@
 site/
 __pycache__/
 .venv/
+# copiati da docs/ al momento della costruzione
+docs-en/img/
+docs-en/stylesheets/adl.css

@@ -26,13 +26,13 @@ Quando arriva `M600`:
 
 | Pulsante | Comando | Cosa fa |
 |---|---|---|
-| Scarica | `_UNLOAD_FILAMENT` | Toglie il filamento |
-| Carica | `_LOAD_FILAMENT` | Carica il filamento nuovo |
-| Spurga ancora | `_PURGE_MORE` | Spurgo in più |
-| Riprendi | `FILAMENT_CHANGE_RESUME` | Riprende la stampa |
-| Annulla | `FILAMENT_CHANGE_CANCEL` | Annulla la stampa |
+| UNLOAD FILAMENT | `_UNLOAD_FILAMENT` | Toglie il filamento |
+| LOAD FILAMENT | `_LOAD_FILAMENT` | Carica il filamento nuovo |
+| PURGE MORE FILAMENT | `_PURGE_MORE` | Spurgo in più |
+| RESUME | `FILAMENT_CHANGE_RESUME` | Riprende la stampa |
+| CANCEL PRINT | `FILAMENT_CHANGE_CANCEL` | Annulla la stampa |
 
-Dopo aver cambiato bobina: **Carica**, poi **Riprendi**.
+Dopo aver cambiato bobina: **LOAD FILAMENT**, poi **RESUME**.
 
 Durante l'attesa il tempo massimo di inattività sale a 900 secondi; poi il riscaldamento dell'ugello si può spegnere.
 

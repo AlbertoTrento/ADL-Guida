@@ -41,6 +41,16 @@ theme:
 extra_css:
   - stylesheets/adl.css
 
+# Selettore della lingua in alto: italiano alla radice, inglese in /en/
+extra:
+  alternate:
+    - name: Italiano
+      link: /ADL-Guida/
+      lang: it
+    - name: English
+      link: /ADL-Guida/en/
+      lang: en
+
 plugins:
   - search:
       lang: it

@@ -1,0 +1,79 @@
+# English version: same theme and settings as mkdocs.yml, pages in docs-en/, published in /en/.
+# Images and the main stylesheet are copied from docs/ before the build (see .github/workflows/pubblica.yml).
+INHERIT: mkdocs.yml
+
+site_name: ADL Script and ADL Screen Guide
+site_description: Complete guide to ADL Script and ADL Screen for the Creality K1C with CFS
+site_url: https://albertotrento.github.io/ADL-Guida/en/
+docs_dir: docs-en
+copyright: Alberto Dev Labs · ADL Script and ADL Screen are GPL v3 software
+
+theme:
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+
+extra_css:
+  - stylesheets/adl.css
+  - stylesheets/adl-en.css
+
+plugins:
+  - search:
+      lang: en
+  - print-site:
+      add_to_navigation: false
+      print_page_title: ADL Script and ADL Screen Guide
+      add_cover_page: false
+      add_table_of_contents: true
+      toc_title: Contents
+      toc_depth: 2
+      enumerate_headings: false
+      enumerate_figures: false
+      add_print_site_banner: false
+
+nav:
+  - Home:
+      - index.md
+      - Before you start: prima-di-iniziare.md
+  - ADL Script:
+      - script/index.md
+      - Installation: script/installazione.md
+      - The menus: script/menu.md
+      - Basic services: script/servizi-base.md
+      - Power Macros and bed: script/power-macros.md
+      - Mesh and purge (KAMP): script/kamp.md
+      - CFS panel in Fluidd: script/pannello-cfs.md
+      - Custom filaments: script/filamenti.md
+      - CFS Diagnostics: script/diagnostica.md
+      - Filament change and external spool: script/filamento-manuale.md
+      - Camera and timelapse: script/camera.md
+      - Backup and Git Backup: script/backup.md
+      - Customization: script/personalizzazione.md
+      - Tools: script/strumenti.md
+      - Update and remove: script/aggiornare.md
+  - ADL Screen:
+      - screen/index.md
+      - Installation: screen/installazione.md
+      - Home and printing: screen/stampa.md
+      - Motion, filament and fans: screen/controlli.md
+      - Files and history: screen/file.md
+      - CFS: screen/cfs.md
+      - Calibrations and tools: screen/calibrazioni.md
+      - Settings: screen/impostazioni.md
+      - Update and remove: screen/aggiornare.md
+  - OrcaSlicer: orca.md
+  - Troubleshooting: problemi.md
+  - Credits: crediti.md

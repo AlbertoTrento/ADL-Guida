@@ -6,17 +6,22 @@ Guida completa, con le foto, ad **ADL Script** e **ADL Screen** per la Creality 
 
 **In PDF:** https://albertotrento.github.io/ADL-Guida/ADL-Guida.pdf
 
+**English:** https://albertotrento.github.io/ADL-Guida/en/ · PDF: https://albertotrento.github.io/ADL-Guida/en/ADL-Guide.pdf
+
 ## Come è fatta
 
-- Le pagine sono in `docs/`, scritte in Markdown, con le immagini in `docs/img/`.
-- `mkdocs.yml` contiene il menu della guida e il tema.
-- A ogni modifica su `main` il workflow `.github/workflows/pubblica.yml` costruisce il sito con MkDocs Material, crea il PDF dalla pagina con tutta la guida e pubblica tutto su GitHub Pages.
+- Le pagine in italiano sono in `docs/`, quelle in inglese in `docs-en/` con gli stessi nomi di file. Le immagini stanno solo in `docs/img/`.
+- `mkdocs.yml` contiene il menu e il tema dell'italiano; `mkdocs-en.yml` riprende tutto e cambia solo lingua, titoli e menu.
+- A ogni modifica su `main` il workflow `.github/workflows/pubblica.yml` costruisce le due versioni (l'inglese in `/en/`), crea un PDF per lingua e pubblica tutto su GitHub Pages.
+- Quando cambi una pagina italiana, cambia anche quella inglese con lo stesso nome.
 
 Per vederla sul computer:
 
 ```sh
 pip install -r requirements.txt
-mkdocs serve
+cp -r docs/img docs-en/ && cp docs/stylesheets/adl.css docs-en/stylesheets/
+mkdocs serve                     # italiano
+mkdocs serve -f mkdocs-en.yml    # inglese
 ```
 
 ## Le foto

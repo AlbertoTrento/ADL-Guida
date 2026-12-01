@@ -28,17 +28,26 @@ jobs:
       - name: Programmi della guida
         run: pip install -r requirements.txt
 
-      - name: Sito
+      - name: Sito in italiano e in inglese
         env:
           NO_MKDOCS_2_WARNING: "1"
-        run: mkdocs build -d site
-
-      - name: PDF (dalla pagina con tutta la guida)
         run: |
-          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
-            --blink-settings=preferredColorScheme=1 --virtual-time-budget=15000 \
-            --print-to-pdf="$PWD/site/ADL-Guida.pdf" "file://$PWD/site/print_page/index.html"
-          test -s site/ADL-Guida.pdf
+          # La versione inglese usa le stesse immagini e lo stesso stile di quella italiana
+          cp -r docs/img docs-en/
+          cp docs/stylesheets/adl.css docs-en/stylesheets/
+          mkdocs build -d site
+          mkdocs build -f mkdocs-en.yml -d site/en
+
+      - name: PDF (dalla pagina con tutta la guida, una per lingua)
+        run: |
+          stampa() {
+            google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+              --blink-settings=preferredColorScheme=1 --virtual-time-budget=15000 \
+              --print-to-pdf="$PWD/$2" "file://$PWD/$1/print_page/index.html"
+            test -s "$2"
+          }
+          stampa site site/ADL-Guida.pdf
+          stampa site/en site/en/ADL-Guide.pdf
 
       - uses: actions/upload-pages-artifact@v3
         with:
